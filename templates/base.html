@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}APM Monitor{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i data-lucide="activity"></i>
+            </div>
+            <span>APM Monitor</span>
+        </div>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="{{ url_for('home') }}"
+                data-turbo-frame="workspace"
+                class="nav-item {% if request.path == '/' %}active{% endif %}">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Overview</span>
+                </a>
+
+                <a href="{{ url_for('api_monitoring_page') }}"
+                data-turbo-frame="workspace"
+                class="nav-item {% if request.path == '/api-monitoring' %}active{% endif %}">
+                    <i data-lucide="monitor"></i>
+                    <span>API Monitoring</span>
+                </a>
+
+                <a href="{{ url_for('analytics_page') }}"
+                data-turbo-frame="workspace"
+                class="nav-item {% if request.path == '/analytics' %}active{% endif %}">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="{{ url_for('monitoring_history_page') }}"
+                data-turbo-frame="workspace"
+                class="nav-item {% if request.path == '/monitoring-history' %}active{% endif %}">
+                    <i data-lucide="history"></i>
+                    <span>Monitoring History</span>
+                </a>
+
+            </nav>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>System Operational</strong>
+                    <small>Monitoring service active</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <turbo-frame id="workspace" data-turbo-action="advance">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <div>
+                    <p class="breadcrumb">
+                        Workspace / {% block breadcrumb %}Overview{% endblock %}
+                    </p>
+
+                    <h1>{% block page_heading %}Dashboard Overview{% endblock %}</h1>
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="live-indicator">
+                        <span class="status-dot"></span>
+                        Live Monitoring
+                    </span>
+
+                    <div class="profile-icon">A</div>
+
+                </div>
+
+            </header>
+
+            <!-- Individual Page Content -->
+            <section class="dashboard-content">
+
+                {% block content %}{% endblock %}
+
+            </section>
+
+        </turbo-frame>
+
+    </main>
+
+
+</div>
+<!-- Turbo Navigation -->
+<script src="{{ url_for('static', filename='js/turbo.js') }}"></script>
+
+<!-- Chart.js -->
+<script src="{{ url_for('static', filename='js/chart.umd.js') }}"></script>
+
+<!-- Analytics Logic -->
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+<script src="{{ url_for('static', filename='js/api_monitoring.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/monitoring_history.js') }}"></script>
+<!-- Lucide Icons -->
+<script src="{{ url_for('static', filename='js/lucide.min.js') }}"></script>
+
+
+<script>
+    function refreshIcons() {
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    }
+
+    function updateActiveNavigation() {
+        const currentPath = window.location.pathname;
+
+        document.querySelectorAll(".nav-item").forEach(link => {
+            const linkPath = new URL(link.href).pathname;
+
+            link.classList.toggle("active", linkPath === currentPath);
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        refreshIcons();
+        updateActiveNavigation();
+    });
+
+    document.addEventListener("turbo:frame-load", () => {
+        refreshIcons();
+        updateActiveNavigation();
+    });
+</script>
+
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

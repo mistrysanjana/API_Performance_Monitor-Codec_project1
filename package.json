@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@hotwired/turbo": "^8.0.23",
+    "chart.js": "^4.6.4",
+    "lucide": "^1.96.0"
+  }
+}

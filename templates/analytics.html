@@ -1,0 +1,149 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analytics | APM Monitor{% endblock %}
+{% block breadcrumb %}Analytics{% endblock %}
+{% block page_heading %}Performance Analytics{% endblock %}
+
+{% block head %}
+<script src="{{ url_for('static', filename='js/chart.umd.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+
+<!-- Page Introduction -->
+<section class="welcome-section">
+    <div>
+        <h2>Performance Analytics</h2>
+        <p>Understand API response times, reliability and overall request performance.</p>
+    </div>
+</section>
+
+<!-- Analytics Summary -->
+<section class="metrics-grid" aria-label="Performance summary">
+
+    <div class="metric-card">
+        <div class="metric-header">
+            <span>Total Requests</span>
+            <i data-lucide="activity"></i>
+        </div>
+        <h2 id="analyticsTotalRequests">--</h2>
+        <p>Recorded API checks</p>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-header">
+            <span>Success Rate</span>
+            <i data-lucide="check-circle"></i>
+        </div>
+        <h2 id="analyticsSuccessRate">--%</h2>
+        <p>Successful requests</p>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-header">
+            <span>Average Response</span>
+            <i data-lucide="clock"></i>
+        </div>
+        <h2 id="analyticsAverage">-- ms</h2>
+        <p>Average response time</p>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-header">
+            <span>Failed Requests</span>
+            <i data-lucide="alert-circle"></i>
+        </div>
+        <h2 id="analyticsFailed">--</h2>
+        <p>Unsuccessful requests</p>
+    </div>
+
+</section>
+
+<!-- Response Time Analysis -->
+<section class="panel api-panel analytics-main-panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Response Time Analysis</h3>
+            <p>Track response-time variations across recent monitoring checks.</p>
+        </div>
+
+        <span class="analytics-chart-label">
+            <i data-lucide="trending-up"></i>
+            Performance Trend
+        </span>
+    </div>
+
+    <div class="chart-placeholder analytics-response-chart">
+        <canvas id="analyticsResponseChart"></canvas>
+    </div>
+
+</section>
+
+<!-- Secondary Analytics -->
+<section class="content-grid analytics-secondary-grid">
+
+    <!-- Request Distribution -->
+    <div class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Request Distribution</h3>
+                <p>Successful versus failed requests.</p>
+            </div>
+        </div>
+
+        <div class="chart-placeholder analytics-distribution-chart">
+            <canvas id="requestDistributionChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- Performance Statistics -->
+    <div class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Performance Statistics</h3>
+                <p>Overall response-time measurements.</p>
+            </div>
+        </div>
+
+        <div class="analytics-stat-list">
+
+            <div class="response-stat">
+                <div>
+                    <span>Minimum Response</span>
+                    <p>Fastest recorded response</p>
+                </div>
+                <strong id="analyticsMinimum">-- ms</strong>
+            </div>
+
+            <div class="response-stat">
+                <div>
+                    <span>Maximum Response</span>
+                    <p>Slowest recorded response</p>
+                </div>
+                <strong id="analyticsMaximum">-- ms</strong>
+            </div>
+
+            <div class="response-stat">
+                <div>
+                    <span>Successful Requests</span>
+                    <p>Completed successfully</p>
+                </div>
+                <strong id="analyticsSuccessful">--</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}

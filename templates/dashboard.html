@@ -1,0 +1,153 @@
+
+{% extends "base.html" %}
+
+{% block title %}Overview | APM Monitor{% endblock %}
+{% block breadcrumb %}Overview{% endblock %}
+{% block page_heading %}Dashboard Overview{% endblock %}
+
+{% block content %}
+
+<!-- Welcome Section -->
+<div class="welcome-section">
+    <div>
+        <h2>API Performance Overview</h2>
+        <p>Monitor API availability and performance in real time.</p>
+    </div>
+
+    <button class="primary-button" id="addApiButton">
+        <i data-lucide="plus"></i>
+        Add API
+    </button>
+</div>
+
+
+<!-- Metric Cards -->
+<div class="metrics-grid">
+
+    <div class="metric-card">
+        <div class="metric-header">
+            <span>Total Requests</span>
+            <i data-lucide="activity"></i>
+        </div>
+        <h2 id="totalRequests">--</h2>
+        <p>Recorded monitoring requests</p>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-header">
+            <span>Success Rate</span>
+            <i data-lucide="check-circle"></i>
+        </div>
+        <h2 id="successRate">--%</h2>
+        <p>Successful API requests</p>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-header">
+            <span>Failed Requests</span>
+            <i data-lucide="alert-circle"></i>
+        </div>
+        <h2 id="failedRequests">--</h2>
+        <p>Unsuccessful API requests</p>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-header">
+            <span>Average Response Time</span>
+            <i data-lucide="clock"></i>
+        </div>
+        <h2 id="averageResponseTime">-- ms</h2>
+        <p>Average API response time</p>
+    </div>
+
+</div>
+
+
+<!-- Performance Section -->
+<div class="content-grid">
+
+    <div class="panel performance-panel">
+        <div class="panel-header">
+            <div>
+                <h3>Performance Summary</h3>
+                <p>API response time and monitoring activity</p>
+            </div>
+        </div>
+
+        <div class="chart-placeholder">
+            <canvas id="responseTimeChart"></canvas>
+        </div>
+    </div>
+
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h3>Response Time</h3>
+                <p>Overall performance statistics</p>
+            </div>
+        </div>
+
+        <div class="response-stat">
+            <span>Average</span>
+            <strong id="averageStat">-- ms</strong>
+        </div>
+
+        <div class="response-stat">
+            <span>Minimum</span>
+            <strong id="minimumStat">-- ms</strong>
+        </div>
+
+        <div class="response-stat">
+            <span>Maximum</span>
+            <strong id="maximumStat">-- ms</strong>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Monitored APIs -->
+<div class="panel api-panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Monitored APIs</h3>
+            <p>Overview of your registered APIs</p>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>API Endpoint</th>
+                    <th>Status</th>
+                    <th>Requests</th>
+                    <th>Success Rate</th>
+                    <th>Avg. Response</th>
+                </tr>
+            </thead>
+
+            <tbody id="apiTableBody">
+                <tr>
+                    <td colspan="5">Loading API data...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+{% endblock %}

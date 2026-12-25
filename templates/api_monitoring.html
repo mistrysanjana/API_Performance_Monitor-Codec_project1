@@ -1,0 +1,103 @@
+
+{% extends "base.html" %}
+
+{% block title %}API Monitoring | APM Monitor{% endblock %}
+{% block breadcrumb %}API Monitoring{% endblock %}
+{% block page_heading %}API Monitoring{% endblock %}
+
+{% block content %}
+
+<!-- Page Introduction -->
+<section class="welcome-section">
+    <div>
+        <h2>API Management</h2>
+        <p>Manage your endpoints and track their availability and performance.</p>
+    </div>
+
+    <button class="primary-button" id="addApiButton" type="button">
+        <i data-lucide="plus"></i>
+        Add New API
+    </button>
+</section>
+
+<!-- API Summary -->
+<section class="metrics-grid" aria-label="API monitoring summary">
+
+    <div class="metric-card">
+        <div class="metric-header">
+            <span>Total APIs</span>
+            <i data-lucide="server"></i>
+        </div>
+        <h2 id="totalApis">--</h2>
+        <p>Registered API endpoints</p>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-header">
+            <span>Operational</span>
+            <i data-lucide="check-circle"></i>
+        </div>
+        <h2 id="operationalApis">--</h2>
+        <p>Currently working APIs</p>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-header">
+            <span>Down</span>
+            <i data-lucide="alert-circle"></i>
+        </div>
+        <h2 id="downApis">--</h2>
+        <p>Currently failing APIs</p>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-header">
+            <span>Average Response</span>
+            <i data-lucide="clock"></i>
+        </div>
+        <h2 id="averageApiResponse">-- ms</h2>
+        <p>Average response time</p>
+    </div>
+
+</section>
+
+<!-- Registered API Endpoints -->
+<section class="panel api-panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Registered API Endpoints</h3>
+            <p>View endpoint health, request statistics and response performance.</p>
+        </div>
+
+        <div class="api-live-indicator">
+            <span class="live-dot"></span>
+            Monitoring Active
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>API Endpoint</th>
+                    <th>Status</th>
+                    <th>Total Requests</th>
+                    <th>Success Rate</th>
+                    <th>Average Response</th>
+                    <th>Last Checked</th>
+                </tr>
+            </thead>
+
+            <tbody id="monitoringTableBody">
+                <tr>
+                    <td colspan="6">Loading API information...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}
+

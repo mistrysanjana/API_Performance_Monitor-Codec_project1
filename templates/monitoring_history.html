@@ -1,0 +1,75 @@
+
+{% extends "base.html" %}
+
+{% block title %}Monitoring History | API Performance Monitor{% endblock %}
+{% block breadcrumb %}Monitoring History{% endblock %}
+{% block page_heading %}Monitoring History{% endblock %}
+
+{% block content %}
+
+<!-- Page Introduction -->
+<section class="welcome-section">
+    <div>
+        <h2>API Monitoring History</h2>
+        <p>Review recent API performance checks, response times and availability results.</p>
+    </div>
+
+    <button
+        class="primary-button"
+        id="refreshHistoryButton"
+        type="button"
+        onclick="loadMonitoringHistory()"
+    >
+        <i data-lucide="refresh-cw"></i>
+        Refresh History
+    </button>
+</section>
+
+<!-- History Panel -->
+<section class="panel history-panel">
+
+    <div class="panel-header history-panel-header">
+        <div>
+            <h3>Recent API Checks</h3>
+            <p>Latest recorded monitoring results.</p>
+        </div>
+
+        <div class="history-search-wrapper">
+            <i data-lucide="search"></i>
+            <input
+                type="search"
+                id="historySearch"
+                placeholder="Search API URL..."
+                class="search-input"
+                aria-label="Search monitoring history by API URL"
+            >
+        </div>
+    </div>
+
+    <!-- History Table -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>API Endpoint</th>
+                    <th>Status</th>
+                    <th>Response Time</th>
+                    <th>Checked At</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyTableBody">
+                <tr>
+                    <td colspan="4">Loading monitoring history...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/monitoring_history.js') }}"></script>
+{% endblock %}

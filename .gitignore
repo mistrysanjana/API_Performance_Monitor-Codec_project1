@@ -1,0 +1,26 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Node.js
+node_modules/
+
+# Local database
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Environment variables
+.env
+.env.*
+
+# Editor and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+desktop.ini
